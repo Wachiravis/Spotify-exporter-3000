@@ -161,7 +161,7 @@ async function startAuth() {
   const params = new URLSearchParams({
     client_id: clientId,
     response_type: 'code',
-    redirect_uri: 'http://localhost',
+    redirect_uri: 'https://wachiravis.github.io/Spotify-exporter-3000/spotify-exporter.html',
     code_challenge_method: 'S256',
     code_challenge: challenge,
     scope: 'playlist-read-private playlist-read-collaborative'
@@ -180,7 +180,7 @@ async function handleCallback() {
   const res = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ client_id: clientId, grant_type: 'authorization_code', code, redirect_uri: 'http://localhost', code_verifier: verifier })
+    body: new URLSearchParams({ client_id: clientId, grant_type: 'authorization_code', code, redirect_uri: 'https://wachiravis.github.io/Spotify-exporter-3000/spotify-exporter.html', code_verifier: verifier })
   });
   const data = await res.json();
   if (!data.access_token) { alert('Auth failed: ' + (data.error_description || 'Unknown error')); return false; }
